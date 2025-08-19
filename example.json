@@ -1,0 +1,81 @@
+{
+    "services": [
+        {
+            "name": "dogService",
+            "methods": [
+                {
+                    "description": "Add a new dog to the service",
+                    "name": "add",
+                    "request": {
+                        "type": "object",
+                        "description": "Add a new dog",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "age": {
+                                "type": "number"
+                            },
+                            "breed": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "age",
+                            "breed"
+                        ]
+                    },
+                    "response": {
+                        "type": "object",
+                        "properties": {
+                            "dog": {
+                                "id": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "get",
+                    "description": "Get a dog by ID",
+                    "request": {
+                        "type": "object",
+                        "description": "Retrieve a dog by its ID",
+                        "required": [
+                            "id"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "ID of the dog to retrieve"
+                            }
+                        }
+                    },
+                    "response": {
+                        "type": "object",
+                        "properties": {
+                            "dog": {
+                                "type": "object",
+                                "description": "Details of the retrieved dog",
+                                "id": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "age": {
+                                    "type": "number"
+                                },
+                                "breed": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
